@@ -1,0 +1,157 @@
+@import "tailwindcss";
+
+@theme {
+  --color-ink: #172635;
+  --color-muted: #526371;
+  --color-line: #dce5eb;
+  --color-canvas: #f3f6f7;
+  --color-accent: #10584e;
+  --color-accent-tint: #e8f4ef;
+  --color-warning: #855012;
+}
+
+@layer base {
+  body {
+    @apply m-0 bg-canvas text-ink antialiased;
+  }
+
+  button:not(:disabled) {
+    cursor: pointer;
+  }
+}
+
+@layer components {
+  .page {
+    @apply mx-auto max-w-[86rem] px-4 sm:px-7 lg:px-10;
+  }
+  .brand-mark {
+    @apply grid size-8 place-items-center rounded-lg bg-accent text-sm text-white;
+  }
+  .panel {
+    @apply min-w-0 overflow-hidden rounded-xl border border-line bg-white;
+  }
+  .panel-body {
+    @apply p-4 sm:p-5;
+  }
+  .pill {
+    @apply rounded-full bg-accent-tint px-3 py-1 text-xs font-semibold text-accent;
+  }
+  .button {
+    @apply inline-flex min-h-9 items-center justify-center gap-2 rounded-md border border-line bg-white px-3 text-sm font-semibold text-ink transition-colors hover:bg-canvas focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent disabled:opacity-40;
+  }
+  .button-primary {
+    @apply min-h-11 justify-between border-accent bg-accent text-white hover:bg-[#0b493f];
+  }
+  .steps {
+    @apply grid grid-cols-1 gap-2 sm:grid-cols-3;
+  }
+  .step {
+    @apply flex min-h-12 w-full items-center gap-2 rounded-lg border border-line px-2 py-2 text-left text-sm font-medium text-muted transition-colors hover:border-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent sm:px-3;
+  }
+  .step[data-state="current"] {
+    @apply border-accent bg-accent-tint font-bold text-accent;
+  }
+  .step[data-state="complete"] {
+    @apply text-accent;
+  }
+  .step-marker {
+    @apply grid size-6 shrink-0 place-items-center rounded-full bg-canvas text-xs font-bold;
+  }
+  .step[data-state="current"] .step-marker {
+    @apply bg-accent text-white;
+  }
+  .step[data-state="complete"] .step-marker {
+    @apply bg-accent-tint text-accent;
+  }
+  .next-action {
+    @apply flex flex-wrap gap-x-3 gap-y-1 border-t border-line bg-canvas px-4 py-3 text-sm sm:px-5;
+  }
+  .next-action[data-action="true"] {
+    @apply bg-accent-tint text-accent;
+  }
+  .content-grid {
+    @apply grid items-start gap-4 xl:grid-cols-[minmax(0,1fr)_20rem];
+  }
+  .order-details {
+    display: contents;
+  }
+  .payer-details {
+    order: 1;
+  }
+
+  @media (width >= 80rem) {
+    .order-details {
+      @apply block space-y-4;
+      grid-area: 1 / 2;
+    }
+    .order-items {
+      grid-area: 1 / 1;
+    }
+  }
+  .detail-row {
+    @apply grid grid-cols-[3.75rem_1fr] gap-2;
+  }
+  .detail-row dt {
+    @apply text-muted;
+  }
+  .detail-row dd {
+    overflow-wrap: anywhere;
+  }
+  .order-table {
+    @apply w-full table-fixed border-collapse text-left text-sm;
+  }
+  .order-table th {
+    @apply border-y border-line bg-canvas px-3 py-2.5 text-xs font-semibold text-muted;
+  }
+  .order-table th:first-child {
+    width: 43%;
+  }
+  .order-table th:nth-child(2) {
+    width: 10%;
+  }
+  .order-table th:nth-child(3),
+  .order-table th:nth-child(4) {
+    width: 14%;
+  }
+  .order-table td {
+    @apply border-b border-line px-3 py-3.5 align-top;
+    overflow-wrap: anywhere;
+  }
+  .order-table tr:last-child td {
+    @apply border-b-0;
+  }
+  .order-table th:first-child,
+  .order-table td:first-child {
+    @apply pl-5;
+  }
+  .order-table td:nth-child(3),
+  .order-table td:nth-child(4) {
+    @apply tabular-nums;
+  }
+  .mobile-label {
+    @apply hidden;
+  }
+
+  @media (max-width: 47.99rem) {
+    .order-table,
+    .order-table tbody {
+      display: block;
+    }
+    .order-table thead {
+      @apply sr-only;
+    }
+    .order-table tr {
+      @apply grid grid-cols-3 gap-x-3 gap-y-2 border-t border-line px-4 py-4;
+    }
+    .order-table td {
+      @apply border-0 p-0;
+    }
+    .order-table td:first-child,
+    .order-table td:last-child {
+      @apply col-span-full p-0;
+    }
+    .mobile-label {
+      @apply mb-0.5 block text-xs font-normal text-muted;
+    }
+  }
+}
